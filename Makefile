@@ -12,7 +12,7 @@ LDFLAGS := -s -w \
 	-X github.com/ziyan/cf/internal/version.commit=$(COMMIT)
 
 build:
-	CGO_ENABLED=$(CGO_ENABLED) $(GO) build $(GOFLAGS) -ldflags '$(LDFLAGS)' -o $(BINARY) ./command/
+	CGO_ENABLED=$(CGO_ENABLED) $(GO) build $(GOFLAGS) -ldflags '$(LDFLAGS)' -o $(BINARY) ./cmd/cf/
 
 clean:
 	rm -f $(BINARY)
