@@ -24,6 +24,19 @@ cf archive search ~/confluence-archive "c.t sat" --regex
 cf archive search ~/confluence-archive "question" --comments
 ```
 
+## Installation
+
+Download a binary from the [releases page](https://github.com/ziyan/cf/releases),
+or build one with Go:
+
+```bash
+go install github.com/ziyan/cf/cmd/cf@latest
+```
+
+This puts `cf` in `$(go env GOPATH)/bin`. The release tags have no `v` prefix,
+so `@latest` builds the head of `main`. To build a release, 0.2.0 or later, name
+its tag in place of `latest`. In a clone, `make build` produces `./cf`.
+
 ## What it stores
 
 ```
@@ -37,7 +50,7 @@ blogposts/<space>/<id>-<slug>.md     blog posts, which live behind their own end
 comments/<space>/<id>-<slug>.md      the comments on that page, both kinds
 labels.json                          which labels each page carries
 attachments.jsonl                    one record per attachment, not fetched
-attachments/<id>__<name>             only what somebody asked for
+attachments/<shard>/<id>__<name>     only what somebody asked for
 ```
 
 Markdown is for reading and grepping. The storage beside it is what the server
@@ -61,9 +74,14 @@ cf archive attachments download ~/confluence-archive --space ENG --dry-run
 cf archive attachments download ~/confluence-archive --space ENG --type image/ --max-mb 5
 ```
 
-Index asks the archived pages what they hold. Download takes filters for space,
-media type, size and count, and skips what is already on disk, so it can be run
-again to widen the net.
+Index asks the archived pages what they hold, which is one request per page.
+With `--all` it walks the site's attachments in one pass instead, and the
+`--space` filter does not apply. Download takes filters for space, media type,
+size and count, and skips what is already on disk, so it can be run again to
+widen the net.
+
+The files are spread over 256 directories, chosen by a hash of the attachment's
+id, because a very large directory is slow to list.
 
 ## How the incremental sync works
 
