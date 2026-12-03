@@ -4,6 +4,21 @@ All notable changes to cf will be documented in this file.
 
 The format is based loosely on Keep a Changelog.
 
+## [0.2.0] - 2026-12-03
+
+### Added
+
+- `cf archive attachments index --all` records the whole site's attachments in one walk of the attachments endpoint, instead of asking each archived page what it holds. (#13)
+
+### Changed
+
+- Attachment files are stored in 256 subdirectories of `attachments/`, chosen by a hash of the attachment's id, instead of in one directory. Files that 0.1.0 downloaded into `attachments/` itself are not recognized, and `download` fetches them again. (#13)
+
+### Fixed
+
+- Comments on blog posts are archived. A sync read only the comments whose parent was a page, and dropped the rest. (#13)
+- `go install github.com/ziyan/cf/cmd/cf@latest` produces a binary named `cf`. The main package moved from `command/` to `cmd/cf/`. (#13)
+
 ## [0.1.0] - 2026-09-17
 
 ### Added
