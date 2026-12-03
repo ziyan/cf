@@ -4,6 +4,12 @@ All notable changes to cf will be documented in this file.
 
 The format is based loosely on Keep a Changelog.
 
+## [0.2.1] - 2026-12-03
+
+### Security
+
+- Built with Go 1.26.11 and golang.org/x/net 0.62.0, which fix 28 known vulnerabilities that `govulncheck` reported as reachable from cf. (#8)
+
 ## [0.2.0] - 2026-12-03
 
 ### Added
